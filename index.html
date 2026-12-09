@@ -73,9 +73,13 @@
             </g>
             <g id="pins"></g>
           </svg>
-          <div class="px-3 py-1.5 text-xs text-[var(--muted-foreground)] border-t border-[var(--border)] flex justify-between">
+          <div class="px-3 py-1.5 text-xs text-[var(--muted-foreground)] border-t border-[var(--border)] flex flex-wrap justify-between items-center gap-2">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block bg-green-600"></span> Tilgjengelig</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block bg-amber-500"></span> Må avklares</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block bg-red-600"></span> Utilgjengelig</span>
+            </div>
             <span>Kartdata © OpenStreetMap-bidragsytere</span>
-            <span>Trykk på et tall i kartet</span>
           </div>
         </div>
 
@@ -207,62 +211,68 @@
 
     const hotels = [
       {
-        id: "orland", access: "♿ Rullestol: Godt tilrettelagt – heis, HC-rom med terskelfri dusj, dusjstol, støttehåndtak og HC-parkering.", num: 1, name: "Ørland Kysthotell", area: "Brekstad, Ørland",
+        id: "orland", status: "green", access: "♿ Rullestol: Godt tilrettelagt – heis, HC-rom med terskelfri dusj, dusjstol, støttehåndtak og HC-parkering.", num: 1, name: "Ørland Kysthotell", area: "Brekstad, Ørland",
         x: 191.5, y: 398.6, spreadX: 204, spreadY: 412,
         travel: "Hurtigbåt ~1 t", price: "ca. 1 500–2 200 kr/natt",
         note: "Fullservice-hotell rett ved sjøkanten og gangavstand fra hurtigbåtkaia. Godt egnet også uten bil.",
         web: "https://www.kysthotell.no/", img: "https://static.wixstatic.com/media/920bb7_13c189eb654d44e39f582308078ca1c3%7Emv2.jpg/v1/fit/w_600,h_360,al_c/920bb7_13c189eb654d44e39f582308078ca1c3%7Emv2.jpg", lat: 63.6869, lon: 9.6665, activityGroup: "orland"
       },
       {
-        id: "hovde", access: "♿ Rullestol: Delvis / må avklares – oppgir heis og handikapvennlighet, men har flere eldre bygninger. Avklar rom og adkomst direkte.", num: 2, name: "Hovde Gård", area: "Brekstad, Ørland",
+        id: "hovde", status: "yellow", access: "♿ Rullestol: Delvis / må avklares – oppgir heis og handikapvennlighet, men har flere eldre bygninger. Avklar rom og adkomst direkte.", num: 2, name: "Hovde Gård", area: "Brekstad, Ørland",
         x: 183.6, y: 392.8, spreadX: 168, spreadY: 378,
         travel: "Ferge + bil / taxi", price: "fra ca. 2 000–2 600 kr/natt",
         note: "Herskapelig gårdshotell med høy standard på mat, spa og rom.",
         web: "https://www.hovdegaard.no/", img: "https://www.hovdegaard.no/wp-content/uploads/2022/02/W3A2446-1024x731.jpg", lat: 63.6940, lon: 9.6450, activityGroup: "orland"
       },
       {
-        id: "stokkoya", access: "♿ Rullestol: Usikkert – enhetene ligger spredt i kupert strandterreng. Ring hotellet (+47 930 27 618) for å sjekke trinnfri adkomst og bad.", num: 3, name: "Stokkøya Strandhotell", area: "Åfjord, Fosen",
+        id: "stokkoya", status: "yellow", access: "♿ Rullestol: Usikkert – enhetene ligger spredt i kupert strandterreng. Ring hotellet (+47 930 27 618) for å sjekke trinnfri adkomst og bad.", num: 3, name: "Stokkøya Strandhotell", area: "Åfjord, Fosen",
         x: 307.9, y: 91.6, spreadX: 307.9, spreadY: 91.6,
         travel: "Bil ~2–2,5 t", price: "fra ca. 1 800–2 500+ kr/natt",
         note: "Moderne strandhotell rett ved havet. Krever bil via Flakk–Rørvik.",
         web: "https://www.stokkoy.no/", img: "https://stokkoy.no/wp-content/uploads/2026/02/Start-3-2.avif", lat: 64.0583, lon: 9.9864, activityGroup: "stokkoya"
       },
       {
-        id: "oyna", access: "♿ Rullestol: Delvis / må avklares – rullestoltilpassede møterom og moderne bygg, men ligger i skrått terreng. Avklar HC-rom på forhånd.", num: 4, name: "Øyna Kulturlandskapshotell", area: "Inderøy",
+        id: "oyna", status: "yellow", access: "♿ Rullestol: Delvis / må avklares – rullestoltilpassede møterom og moderne bygg, men ligger i skrått terreng. Avklar HC-rom på forhånd.", num: 4, name: "Øyna Kulturlandskapshotell", area: "Inderøy",
         x: 774.9, y: 240.4, spreadX: 794, spreadY: 222,
         travel: "Bil ~1,5–2 t", price: "ca. 2 120–2 650 kr/natt",
         note: "Moderne landskapshotell bygget inn i terrenget med panoramautsikt over Trondheimsfjorden.",
         web: "https://www.oyna.no/", img: "https://static1.squarespace.com/static/63454668338067071487b5fa/t/6a43da3974f93f6b5a7bad57/1782831673869/drone+oyna+8.jpg?format=750w", lat: 63.8789, lon: 11.2690, activityGroup: "inderoy"
       },
       {
-        id: "jegtvolden", access: "♿ Rullestol: Delvis / må avklares – har heis og enkelte rom med barrierefri dusj, men eldre bygningsdeler kan ha avvik. Bekreft HC-rom direkte.", num: 5, name: "Jegtvolden Fjordhotell", area: "Inderøy",
+        id: "jegtvolden", status: "yellow", access: "♿ Rullestol: Delvis / må avklares – har heis og enkelte rom med barrierefri dusj, men eldre bygningsdeler kan ha avvik. Bekreft HC-rom direkte.", num: 5, name: "Jegtvolden Fjordhotell", area: "Inderøy",
         x: 770.8, y: 252.1, spreadX: 760, spreadY: 272,
         travel: "Bil ~1,5–2 t", price: "fra ca. 1 600–1 800 kr/natt",
         note: "Klassisk fjordhotell helt nede ved sjøkanten med egen restaurant.",
         web: "https://www.jegtvolden.no/", img: "https://static1.squarespace.com/static/6579dc9f3e25292764ed9c81/t/671234518770227771ef91af/1729246289829/Jegtevolden_A1_Sep24_0352.jpg?format=750w", lat: 63.8648, lon: 11.2577, activityGroup: "inderoy"
       },
       {
-        id: "husfrua", access: "♿ Rullestol: Begrenset – eldre trønderlån uten heis til 2. etasje. Kontakt hotellet direkte om mulighet på bakkeplan.", num: 6, name: "Husfrua Gårdshotell", area: "Inderøy",
+        id: "husfrua", status: "red", access: "♿ Rullestol: Begrenset – eldre trønderlån uten heis til 2. etasje. Kontakt hotellet direkte om mulighet på bakkeplan.", num: 6, name: "Husfrua Gårdshotell", area: "Inderøy",
         x: 772.8, y: 240.7, spreadX: 742, spreadY: 222,
         travel: "Bil ~1,5–2 t", price: "Gårdshotell",
         note: "Tradisjonell trønderlån med personlig preg. Sjekk tilgjengelighet hvis rullestol skal brukes.",
         web: "https://dgo.no/", lat: 63.8786, lon: 11.2632, activityGroup: "inderoy"
       },
       {
-        id: "backlund", access: "♿ Rullestol: Tilgjengelig – heis til alle etasjer og trinnfri adkomst til fellesområder. Kontakt hotellet direkte for å sikre HC-rom.", num: 7, name: "Thon Hotel Backlund", area: "Levanger",
+        id: "backlund", status: "green", access: "♿ Rullestol: Tilgjengelig – heis til alle etasjer og trinnfri adkomst til fellesområder. Kontakt hotellet direkte for å sikre HC-rom.", num: 7, name: "Thon Hotel Backlund", area: "Levanger",
         x: 785.6, y: 349.6, spreadX: 785.6, spreadY: 349.6,
         travel: "Bil / tog ~1 t 15 min", price: "Byhotell",
         note: "Sentralt byhotell ved Levangersundet og parken, lett tilgjengelig med tog eller bil.",
         web: "https://www.thonhotels.no/hoteller/norge/levanger/thon-hotel-backlund/", lat: 63.7465, lon: 11.2982, activityGroup: "levanger"
       },
       {
-        id: "valberg", access: "♿ Rullestol: Varierende – gårdshotellet har rom på bakkeplan, mens laftede hytter kan ha terskler. Avklar spesifikt rom før bestilling.", num: 8, name: "Valberg Slektsgård", area: "Tautra / Frosta",
+        id: "valberg", status: "yellow", access: "♿ Rullestol: Varierende – gårdshotellet har rom på bakkeplan, mens laftede hytter kan ha terskler. Avklar spesifikt rom før bestilling.", num: 8, name: "Valberg Slektsgård", area: "Tautra / Frosta",
         x: 556.4, y: 507.9, spreadX: 556.4, spreadY: 507.9,
         travel: "Bil ~1 t 15 min", price: "Gårdshotell / minihus",
         note: "Overnatting i gårdshotell, tømmerhytter eller moderne minihus ved fjorden.",
         web: "https://www.visitvalberg.no/", lat: 63.5536, lon: 10.6688, activityGroup: "frosta"
       }
     ];
+
+    const statusCfg = {
+      green:  { hex: "#16a34a", tw: "bg-green-600" },
+      yellow: { hex: "#eab308", tw: "bg-amber-500" },
+      red:    { hex: "#dc2626", tw: "bg-red-600" }
+    };
 
     const views = {
       all:      { vb: "40 45 920 600", r: 13, font: 14, sw: 3, spread: true },
@@ -288,7 +298,9 @@
     function selectHotel(id) {
       activeId = id;
       const h = hotels.find(x => x.id === id);
-      document.getElementById("d-badge").textContent = h.num;
+      const badgeEl = document.getElementById("d-badge");
+      badgeEl.textContent = h.num;
+      badgeEl.className = "w-6 h-6 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0 " + statusCfg[h.status].tw;
       document.getElementById("d-title").textContent = h.name;
       document.getElementById("d-area").textContent = h.area;
       document.getElementById("d-travel").textContent = h.travel;
@@ -359,10 +371,10 @@
         const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         c.setAttribute("cx", px);
         c.setAttribute("cy", py);
-        c.setAttribute("r", isActive ? cfg.r * 1.2 : cfg.r);
-        c.setAttribute("fill", isActive ? "#2563eb" : "#dc2626");
-        c.setAttribute("stroke", "#ffffff");
-        c.setAttribute("stroke-width", cfg.sw);
+        c.setAttribute("r", isActive ? cfg.r * 1.25 : cfg.r);
+        c.setAttribute("fill", statusCfg[h.status].hex);
+        c.setAttribute("stroke", isActive ? "#1d4ed8" : "#ffffff");
+        c.setAttribute("stroke-width", isActive ? cfg.sw * 1.4 : cfg.sw);
 
         const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
         t.setAttribute("x", px);
@@ -391,7 +403,7 @@
             : "border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]"
         }`;
         card.innerHTML = `
-          <span class="w-5 h-5 rounded-full text-xs font-bold flex items-center justify-center shrink-0 text-white ${isActive ? "bg-blue-600" : "bg-red-600"}">${h.num}</span>
+          <span class="w-5 h-5 rounded-full text-xs font-bold flex items-center justify-center shrink-0 text-white ${statusCfg[h.status].tw}">${h.num}</span>
           <div class="min-w-0 text-xs truncate">
             <span class="font-semibold text-[var(--foreground)]">${h.name}</span>
             <span class="text-[var(--muted-foreground)]"> · ${h.area}</span>
