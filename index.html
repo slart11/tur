@@ -85,7 +85,8 @@
 
       <!-- Right: Selected hotel & exciting things to do -->
       <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-4">
-        <div class="space-y-1.5 pb-3 border-b border-[var(--border)]">
+        <div class="space-y-2 pb-3 border-b border-[var(--border)]">
+          <img id="d-img" src="" alt="" class="w-full h-44 object-cover rounded-lg border border-[var(--border)] hidden" onerror="this.classList.add('hidden')" />
           <div class="flex items-center gap-2">
             <span id="d-badge" class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
             <h2 id="d-title" class="text-base font-semibold">Ørland Kysthotell</h2>
@@ -118,7 +119,8 @@
           title: "Ørland Kultursenter & Våtmarkssenter",
           tag: "Kultur & natur · ved kaia",
           desc: "Hannah Ryggen-senteret (verdenskjent tekstilkunst), Galleri Hans og Besøkssenter Våtmark Ørland med interaktive utstillinger om fuglelivet.",
-          url: "https://www.vatmarkorland.no/"
+          url: "https://www.vatmarkorland.no/",
+          img: "https://vatmarkorland.no/wp-content/uploads/2025/12/konfer.jpg"
         },
         {
           title: "Austråttborgen & Austråttlunden",
@@ -141,7 +143,8 @@
           title: "Strandbaren / Hos Anna",
           tag: "Mat & stemning · på stranda",
           desc: "Kjent spisested og bar helt nede på den hvite sandstranda på Hosnasand, med lokal sjømat og bakevarer.",
-          url: "https://stokkoy.no/strandbaren/"
+          url: "https://stokkoy.no/strandbaren/",
+          img: "https://stokkoy.no/wp-content/uploads/2026/02/Start-3-2.avif"
         },
         {
           title: "Hosnasand & kyststier",
@@ -159,13 +162,15 @@
           title: "Nils Aas Kunstverksted & Muustrøparken",
           tag: "Kunst & park · Straumen",
           desc: "Museum viet billedhoggeren Nils Aas med utstillinger og åpent verksted, samt 11 skulpturer i skulpturparken langs Granaelva.",
-          url: "https://www.nilsaas.no/"
+          url: "https://www.nilsaas.no/",
+          img: "https://images.squarespace-cdn.com/content/v1/6092599fad7a5a7d366440e5/1622705799135-J8A40BFYFPJLEXKEG3G9/01-Galleri-Bauta-Nils-Aas-Inngang-web.jpg?format=750w"
         },
         {
           title: "Gangstad Gårdsysteri",
           tag: "Lokalmat · Den Gyldne Omvei",
           desc: "Norges første autoriserte gårdsysteri – gårdsbutikk med prisvinnende oster og hjemmelaget gårdsis.",
-          url: "https://ysteri.no/"
+          url: "https://ysteri.no/",
+          img: "https://ysteri.no/wp-content/uploads/2023/09/FOTO_InaStenvig_bw061_web-scaled.jpg"
         },
         {
           title: "Berg Gård & Inderøy Brenneri",
@@ -220,35 +225,35 @@
         x: 191.5, y: 398.6, spreadX: 204, spreadY: 412,
         travel: "Hurtigbåt ~1 t", price: "ca. 1 500–2 200 kr/natt",
         note: "Fullservice-hotell rett ved sjøkanten og gangavstand fra hurtigbåtkaia. Godt egnet også uten bil.",
-        web: "https://www.kysthotell.no/", lat: 63.6869, lon: 9.6665, activityGroup: "orland"
+        web: "https://www.kysthotell.no/", img: "https://static.wixstatic.com/media/920bb7_13c189eb654d44e39f582308078ca1c3%7Emv2.jpg/v1/fit/w_600,h_360,al_c/920bb7_13c189eb654d44e39f582308078ca1c3%7Emv2.jpg", lat: 63.6869, lon: 9.6665, activityGroup: "orland"
       },
       {
         id: "hovde", num: 2, name: "Hovde Gård", area: "Brekstad, Ørland",
         x: 183.6, y: 392.8, spreadX: 168, spreadY: 378,
         travel: "Ferge + bil / taxi", price: "fra ca. 2 000–2 600 kr/natt",
         note: "Herskapelig gårdshotell med høy standard på mat, spa og rom.",
-        web: "https://www.hovdegaard.no/", lat: 63.6940, lon: 9.6450, activityGroup: "orland"
+        web: "https://www.hovdegaard.no/", img: "https://www.hovdegaard.no/wp-content/uploads/2022/02/W3A2446-1024x731.jpg", lat: 63.6940, lon: 9.6450, activityGroup: "orland"
       },
       {
         id: "stokkoya", num: 3, name: "Stokkøya Strandhotell", area: "Åfjord, Fosen",
         x: 307.9, y: 91.6, spreadX: 307.9, spreadY: 91.6,
         travel: "Bil ~2–2,5 t", price: "fra ca. 1 800–2 500+ kr/natt",
         note: "Moderne strandhotell rett ved havet. Krever bil via Flakk–Rørvik.",
-        web: "https://www.stokkoy.no/", lat: 64.0583, lon: 9.9864, activityGroup: "stokkoya"
+        web: "https://www.stokkoy.no/", img: "https://stokkoy.no/wp-content/uploads/2026/02/Start-3-2.avif", lat: 64.0583, lon: 9.9864, activityGroup: "stokkoya"
       },
       {
         id: "oyna", num: 4, name: "Øyna Kulturlandskapshotell", area: "Inderøy",
         x: 774.9, y: 240.4, spreadX: 794, spreadY: 222,
         travel: "Bil ~1,5–2 t", price: "ca. 2 120–2 650 kr/natt",
         note: "Moderne landskapshotell bygget inn i terrenget med panoramautsikt over Trondheimsfjorden.",
-        web: "https://www.oyna.no/", lat: 63.8789, lon: 11.2690, activityGroup: "inderoy"
+        web: "https://www.oyna.no/", img: "https://static1.squarespace.com/static/63454668338067071487b5fa/t/6a43da3974f93f6b5a7bad57/1782831673869/drone+oyna+8.jpg?format=750w", lat: 63.8789, lon: 11.2690, activityGroup: "inderoy"
       },
       {
         id: "jegtvolden", num: 5, name: "Jegtvolden Fjordhotell", area: "Inderøy",
         x: 770.8, y: 252.1, spreadX: 760, spreadY: 272,
         travel: "Bil ~1,5–2 t", price: "fra ca. 1 600–1 800 kr/natt",
         note: "Klassisk fjordhotell helt nede ved sjøkanten med egen restaurant.",
-        web: "https://www.jegtvolden.no/", lat: 63.8648, lon: 11.2577, activityGroup: "inderoy"
+        web: "https://www.jegtvolden.no/", img: "https://static1.squarespace.com/static/6579dc9f3e25292764ed9c81/t/671234518770227771ef91af/1729246289829/Jegtevolden_A1_Sep24_0352.jpg?format=750w", lat: 63.8648, lon: 11.2577, activityGroup: "inderoy"
       },
       {
         id: "husfrua", num: 6, name: "Husfrua Gårdshotell", area: "Inderøy",
@@ -307,17 +312,32 @@
       document.getElementById("d-osm").href = `https://www.openstreetmap.org/?mlat=${h.lat}&mlon=${h.lon}#map=14/${h.lat}/${h.lon}`;
       document.getElementById("d-gmaps").href = `https://www.google.com/maps/search/?api=1&query=${h.lat},${h.lon}`;
 
+      const imgEl = document.getElementById("d-img");
+      if (h.img) {
+        imgEl.src = h.img;
+        imgEl.alt = h.name;
+        imgEl.classList.remove("hidden");
+      } else {
+        imgEl.src = "";
+        imgEl.classList.add("hidden");
+      }
+
       const actEl = document.getElementById("d-activities");
       actEl.innerHTML = "";
       for (const a of areas[h.activityGroup]) {
         const box = document.createElement("div");
-        box.className = "rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1";
+        box.className = "rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1.5";
         box.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <span class="text-xs font-semibold text-[var(--foreground)]">${a.title}</span>
-            ${a.url ? `<a href="${a.url}" target="_blank" rel="noopener" class="text-xs text-[var(--link)] hover:underline shrink-0">Nettside ↗</a>` : ""}
+          <div class="flex items-start gap-2.5">
+            ${a.img ? `<img src="${a.img}" alt="${a.title}" class="w-20 h-14 object-cover rounded border border-[var(--border)] shrink-0" onerror="this.style.display='none'" />` : ""}
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--foreground)]">${a.title}</span>
+                ${a.url ? `<a href="${a.url}" target="_blank" rel="noopener" class="text-xs text-[var(--link)] hover:underline shrink-0">Nettside ↗</a>` : ""}
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${a.tag}</div>
+            </div>
           </div>
-          <div class="text-xs text-[var(--muted-foreground)]">${a.tag}</div>
           <p class="text-xs text-[var(--foreground)]/90 leading-relaxed">${a.desc}</p>
         `;
         actEl.appendChild(box);
