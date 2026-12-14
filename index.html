@@ -34,6 +34,13 @@
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 m-0">
   <div class="max-w-6xl mx-auto space-y-4">
+    <!-- Main Page Tabs -->
+    <div class="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-3">
+      <button onclick="switchMainTab('hotels')" id="main-tab-hotels" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">Trondheimsfjorden – Hoteller</button>
+      <button onclick="switchMainTab('inderoy')" id="main-tab-inderoy" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">Inderøy – Opplevelser (Øyna)</button>
+    </div>
+
+    <div id="tab-hotels" class="space-y-4">
     <!-- Top bar -->
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
@@ -115,6 +122,76 @@
         </div>
       </div>
     </div>
+    </div><!-- end #tab-hotels -->
+
+    <!-- Tab 2: Inderøy Opplevelser (oyna.no/opplevelser-anbefalinger) -->
+    <div id="tab-inderoy" class="space-y-4 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg font-semibold">Inderøy – Opplevelser &amp; anbefalinger (Øyna)</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Alle 11 anbefalte opplevelser fra <a href="https://www.oyna.no/opplevelser-anbefalinger" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">oyna.no/opplevelser-anbefalinger ↗</a> – trykk på et punkt i kartet</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Kartutsnitt Inderøy">
+          <button onclick="setIndView('all')" id="ind-btn-all" class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">Hele Inderøy</button>
+          <button onclick="setIndView('oyna')" id="ind-btn-oyna" class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">Øyna &amp; Mosteri</button>
+          <button onclick="setIndView('straumen')" id="ind-btn-straumen" class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">Straumen (sentrum)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+            <svg id="ind-map" viewBox="430 40 570 800" class="w-full h-auto block max-h-[540px]" role="img" aria-label="OpenStreetMap over opplevelser på Inderøy">
+              <g id="ind-tiles">
+              <image href="/tur/osm_inderoy/12_2174_1093.png" x="0" y="0" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2175_1093.png" x="256" y="0" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2176_1093.png" x="512" y="0" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2177_1093.png" x="768" y="0" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2174_1094.png" x="0" y="256" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2175_1094.png" x="256" y="256" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2176_1094.png" x="512" y="256" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2177_1094.png" x="768" y="256" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2174_1095.png" x="0" y="512" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2175_1095.png" x="256" y="512" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2176_1095.png" x="512" y="512" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2177_1095.png" x="768" y="512" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2174_1096.png" x="0" y="768" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2175_1096.png" x="256" y="768" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2176_1096.png" x="512" y="768" width="256" height="256" />
+              <image href="/tur/osm_inderoy/12_2177_1096.png" x="768" y="768" width="256" height="256" />
+              </g>
+              <g id="ind-pins"></g>
+            </svg>
+            <div class="px-3 py-1.5 text-xs text-[var(--muted-foreground)] border-t border-[var(--border)] flex flex-wrap justify-between items-center gap-2">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block bg-green-600"></span> Tilgjengelig</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block bg-amber-500"></span> Må avklares</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block bg-red-600"></span> Ikke rullestol</span>
+              </div>
+              <span>Kartdata © OpenStreetMap-bidragsytere</span>
+            </div>
+          </div>
+
+          <div id="ind-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+          <img id="ind-img" src="" alt="" class="w-full h-44 object-cover rounded-lg border border-[var(--border)] hidden" onerror="this.classList.add('hidden')" />
+          <div class="flex items-center gap-2">
+            <span id="ind-badge" class="w-6 h-6 rounded-full bg-green-600 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+            <h2 id="ind-title" class="text-base font-semibold"></h2>
+          </div>
+          <div id="ind-cat" class="text-xs text-[var(--muted-foreground)]"></div>
+          <p id="ind-desc" class="text-xs text-[var(--foreground)]/90 leading-relaxed"></p>
+          <div id="ind-access" class="text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-[var(--foreground)]"></div>
+          <div class="flex flex-wrap gap-3 pt-1 text-xs">
+            <a id="ind-src" href="https://www.oyna.no/opplevelser-anbefalinger" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">Øyna anbefalinger ↗</a>
+            <a id="ind-osm" href="#" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">OpenStreetMap ↗</a>
+            <a id="ind-gmaps" href="#" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </div><!-- end #tab-inderoy -->
   </div>
 
   <script>
@@ -424,6 +501,217 @@
     }
 
     selectHotel("orland");
+
+    function switchMainTab(tab) {
+      const hEl = document.getElementById("tab-hotels");
+      const iEl = document.getElementById("tab-inderoy");
+      const hBtn = document.getElementById("main-tab-hotels");
+      const iBtn = document.getElementById("main-tab-inderoy");
+      if (tab === "hotels") {
+        hEl.classList.remove("hidden");
+        iEl.classList.add("hidden");
+        hBtn.className = "px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]";
+        iBtn.className = "px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]";
+      } else {
+        hEl.classList.add("hidden");
+        iEl.classList.remove("hidden");
+        iBtn.className = "px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]";
+        hBtn.className = "px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]";
+      }
+    }
+
+    const indSpots = [
+      {
+        id: "nilsaas", num: 1, status: "green", name: "Nils Aas Kunstverksted", cat: "Kunst & galleri · Straumen",
+        x: 647.1, y: 694.7, sx: 662, sy: 710,
+        lat: 63.87113, lon: 11.29640, img: "/tur/images/act_nilsaas.jpg",
+        desc: "Museum og galleri for utstillinger av nordisk samtidskunst og billedhoggeren Nils Aas, med åpent verksted.",
+        access: "♿ Rullestol: Tilgjengelig – flate adkomster og utstillingslokaler på bakkeplan."
+      },
+      {
+        id: "muustro", num: 2, status: "green", name: "Muustrøparken", cat: "Skulpturpark · Straumen",
+        x: 640.6, y: 684.4, sx: 622, sy: 678,
+        lat: 63.87267, lon: 11.29416, img: "/tur/images/act_muustroparken.jpg",
+        desc: "Skulptur- og folkepark i gangavstand fra Nils Aas Kunstverksted langs Granaelva, utsmykket med 11 skulpturer av Nils Aas.",
+        access: "♿ Rullestol: Svært godt tilrettelagt – godt gruslagte og asfalterte veier."
+      },
+      {
+        id: "slakteri", num: 3, status: "yellow", name: "Inderøy Slakteri", cat: "Lokalmat · Straumen sentrum",
+        x: 646.6, y: 685.5, sx: 646, sy: 658,
+        lat: 63.87251, lon: 11.29621, img: "/tur/images/act_omvei.jpg",
+        desc: "Slakteributikk i Straumen sentrum med gammeldags kjøttdisk og ekte Inderøy-lokalmat.",
+        access: "♿ Rullestol: Må avklares – sentrumsbutikk på gateplan; sjekk dør/terskel."
+      },
+      {
+        id: "kjerringa", num: 4, status: "yellow", name: "Kjerringa me’ Straumen", cat: "Kafé & bruktbutikk · Straumen",
+        x: 647.2, y: 691.6, sx: 682, sy: 694,
+        lat: 63.87159, lon: 11.29642, img: "/tur/images/act_omvei.jpg",
+        desc: "Bruktbutikk og lunsjkafé midt i hjertet av Straumen på Inderøy.",
+        access: "♿ Rullestol: Må avklares – eldre sentrumsbygg, sjekk inngang og plass mellom bord/hyller."
+      },
+      {
+        id: "marens", num: 5, status: "yellow", name: "Marens Bakeri", cat: "Håndverksbakeri · Straumen",
+        x: 648.0, y: 688.3, sx: 676, sy: 668,
+        lat: 63.87209, lon: 11.29669, img: "/tur/images/act_omvei.jpg",
+        desc: "Lokalt serveringssted og håndverksbakeri med egen glutenfri avdeling.",
+        access: "♿ Rullestol: Må avklares – sentrumslokale, sjekk adkomst og HC-toalett."
+      },
+      {
+        id: "mosteri", num: 6, status: "yellow", name: "Inderøy Mosteri", cat: "Eplehage & smaking · ved Øyna",
+        x: 564.7, y: 656.9, sx: 552, sy: 672,
+        lat: 63.87684, lon: 11.26810, img: "/tur/images/act_omvei.jpg",
+        desc: "En av verdens nordligste eplehager og Øynas nærmeste nabo – smak eplemost laget av frukt fra Inderøy.",
+        access: "♿ Rullestol: Må avklares – gårdsutsalg nær hotellet, ujevnt gårdstun kan forekomme."
+      },
+      {
+        id: "gangstad", num: 7, status: "yellow", name: "Gangstad Gårdsysteri", cat: "Ost & gårdsis · Sandvollan",
+        x: 769.3, y: 107.2, sx: 769.3, sy: 107.2,
+        lat: 63.95981, lon: 11.33834, img: "/tur/images/act_gangstad.jpg",
+        desc: "Norges første autoriserte gårdsysteri med åpen gårdsbutikk på hverdager, prisvinnende oster og egenprodusert is.",
+        access: "♿ Rullestol: Må avklares – flat adkomst til tun og gårdsbutikk, men eldre gårdstun med grus."
+      },
+      {
+        id: "berggard", num: 8, status: "yellow", name: "Berg Gård & Inderøy Brenneri", cat: "Gårdsbutikk & akevitt · Røra",
+        x: 950.7, y: 779.0, sx: 950.7, sy: 779.0,
+        lat: 63.85837, lon: 11.40061, img: "/tur/images/act_omvei.jpg",
+        desc: "Gårdsbutikk med egenproduserte produkter og mulighet for å bestille akevittopplevelse hos Inderøy Brenneri.",
+        access: "♿ Rullestol: Må avklares – kontakt gården på forhånd for adkomst til brenneri og lokaler."
+      },
+      {
+        id: "elsykkel", num: 9, status: "red", name: "Elsykkeltur langs Den Gyldne Omvei", cat: "Aktivitet · utgangspunkt Øyna",
+        x: 566.4, y: 636.0, sx: 540, sy: 630,
+        lat: 63.87999, lon: 11.26866, img: "/tur/images/hotel_oyna.jpg",
+        desc: "Trø gjennom Inderøy og Den Gyldne Omvei på elsykkel mellom kultur, historie og lokalmat.",
+        access: "♿ Rullestol: Ikke egnet for rullestol (kan erstattes med biltur langs samme rute)."
+      },
+      {
+        id: "putball", num: 10, status: "red", name: "Putball i kulturlandskapet", cat: "Aktivitet · på baksiden av Øyna",
+        x: 572.0, y: 626.0, sx: 586, sy: 616,
+        lat: 63.8805, lon: 11.2700, img: "/tur/images/hotel_oyna.jpg",
+        desc: "Fotballgolf gjennom variert kulturlandskap på baksiden av Øyna Kulturlandskapshotell.",
+        access: "♿ Rullestol: Ikke egnet – kupert gressbane i terrenget."
+      },
+      {
+        id: "hest", num: 11, status: "red", name: "Hesteridning i kulturlandskapet", cat: "Aktivitet · ved Øyna",
+        x: 560.0, y: 628.0, sx: 552, sy: 604,
+        lat: 63.8802, lon: 11.2660, img: "/tur/images/hotel_oyna.jpg",
+        desc: "Opplev kulturlandskapet rundt Øyna på hesteryggen sammen med lokal hestehvisker Johannes Nergård.",
+        access: "♿ Rullestol: Ikke egnet for rullestol."
+      }
+    ];
+
+    const indViews = {
+      all:      { vb: "430 40 570 800", r: 12, font: 12, sw: 2.5, spread: true },
+      oyna:     { vb: "510 595 120 95", r: 3.5, font: 4.5, sw: 1, spread: false },
+      straumen: { vb: "600 645 100 80", r: 3, font: 4, sw: 0.9, spread: true }
+    };
+    let indCurrentView = "all";
+    let indActiveId = "nilsaas";
+
+    function setIndView(v) {
+      indCurrentView = v;
+      document.getElementById("ind-map").setAttribute("viewBox", indViews[v].vb);
+      for (const k of Object.keys(indViews)) {
+        const b = document.getElementById("ind-btn-" + k);
+        b.className = k === v
+          ? "px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]";
+      }
+      renderInderoy();
+    }
+
+    function selectInd(id) {
+      indActiveId = id;
+      const s = indSpots.find(x => x.id === id);
+      const badge = document.getElementById("ind-badge");
+      badge.textContent = s.num;
+      badge.className = "w-6 h-6 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0 " + statusCfg[s.status].tw;
+      document.getElementById("ind-title").textContent = s.name;
+      document.getElementById("ind-cat").textContent = s.cat;
+      document.getElementById("ind-desc").textContent = s.desc;
+      document.getElementById("ind-access").textContent = s.access;
+      document.getElementById("ind-osm").href = `https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lon}#map=15/${s.lat}/${s.lon}`;
+      document.getElementById("ind-gmaps").href = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}`;
+
+      const img = document.getElementById("ind-img");
+      if (s.img) {
+        img.src = s.img;
+        img.alt = s.name;
+        img.classList.remove("hidden");
+      } else {
+        img.classList.add("hidden");
+      }
+      renderInderoy();
+    }
+
+    function renderInderoy() {
+      const cfg = indViews[indCurrentView];
+      const pinsEl = document.getElementById("ind-pins");
+      pinsEl.innerHTML = "";
+      for (const s of indSpots) {
+        const isActive = s.id === indActiveId;
+        const px = cfg.spread ? s.sx : s.x;
+        const py = cfg.spread ? s.sy : s.y;
+
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "cursor-pointer");
+        g.onclick = () => selectInd(s.id);
+
+        if (cfg.spread && (px !== s.x || py !== s.y)) {
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          line.setAttribute("x1", s.x); line.setAttribute("y1", s.y);
+          line.setAttribute("x2", px);  line.setAttribute("y2", py);
+          line.setAttribute("stroke", "#111827");
+          line.setAttribute("stroke-width", indCurrentView === "straumen" ? "0.6" : "1.4");
+          line.setAttribute("opacity", "0.6");
+          g.appendChild(line);
+        }
+
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", px);
+        c.setAttribute("cy", py);
+        c.setAttribute("r", isActive ? cfg.r * 1.25 : cfg.r);
+        c.setAttribute("fill", statusCfg[s.status].hex);
+        c.setAttribute("stroke", isActive ? "#1d4ed8" : "#ffffff");
+        c.setAttribute("stroke-width", isActive ? cfg.sw * 1.4 : cfg.sw);
+
+        const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t.setAttribute("x", px);
+        t.setAttribute("y", py + cfg.font * 0.35);
+        t.setAttribute("text-anchor", "middle");
+        t.setAttribute("font-size", cfg.font);
+        t.setAttribute("font-weight", "700");
+        t.setAttribute("fill", "#ffffff");
+        t.textContent = s.num;
+
+        g.appendChild(c);
+        g.appendChild(t);
+        pinsEl.appendChild(g);
+      }
+
+      const cardsEl = document.getElementById("ind-cards");
+      cardsEl.innerHTML = "";
+      for (const s of indSpots) {
+        const isActive = s.id === indActiveId;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.onclick = () => selectInd(s.id);
+        card.className = `text-left rounded-lg border p-2 transition-colors flex items-center gap-2 ${
+          isActive
+            ? "border-[var(--primary)] bg-[var(--accent)]/20"
+            : "border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]"
+        }`;
+        card.innerHTML = `
+          <span class="w-5 h-5 rounded-full text-xs font-bold flex items-center justify-center shrink-0 text-white ${statusCfg[s.status].tw}">${s.num}</span>
+          <div class="min-w-0 text-xs truncate">
+            <span class="font-semibold text-[var(--foreground)]">${s.name}</span>
+          </div>
+        `;
+        cardsEl.appendChild(card);
+      }
+    }
+
+    selectInd("nilsaas");
   </script>
 </body>
 </html>
