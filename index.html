@@ -36,10 +36,10 @@
   <div class="max-w-6xl mx-auto space-y-4">
     <!-- Main Page Tabs -->
     <div class="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-3">
-      <button onclick="switchMainTab('hotels')" id="main-tab-hotels" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">Trøndelag – Hoteller (12)</button>
+      <button onclick="switchMainTab('hotels')" id="main-tab-hotels" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">Trøndelag – Hoteller (13)</button>
       <button onclick="switchMainTab('inderoy')" id="main-tab-inderoy" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">Inderøy – Opplevelser (Øyna)</button>
       <span class="text-xs text-[var(--muted-foreground)] px-1">|</span>
-      <a href="/tur/brekstad.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Brekstad</a> <a href="/tur/stokkoya.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Stokkøya</a> <a href="/tur/levanger.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Levanger</a> <a href="/tur/frosta.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Frosta</a> <a href="/tur/orkanger.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Orkanger</a> <a href="/tur/selbu.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Selbu</a> <a href="/tur/oppdal.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Oppdal</a> <a href="/tur/roros.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Røros</a>
+      <a href="/tur/brekstad.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Brekstad</a> <a href="/tur/stokkoya.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Stokkøya</a> <a href="/tur/hitra.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Hitra</a> <a href="/tur/levanger.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Levanger</a> <a href="/tur/frosta.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Frosta</a> <a href="/tur/orkanger.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Orkanger</a> <a href="/tur/selbu.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Selbu</a> <a href="/tur/oppdal.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Oppdal</a> <a href="/tur/roros.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Røros</a>
     </div>
 
     <div id="tab-hotels" class="space-y-4">
@@ -50,7 +50,7 @@
         <p class="text-xs text-[var(--muted-foreground)]">Trykk på et punkt i kartet eller et hotell i listen for å se hva som finnes å gjøre der</p>
       </div>
       <div class="flex flex-wrap gap-1.5" role="group" aria-label="Kartutsnitt">
-        <button onclick="setView('all')" id="btn-all" class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">Hele Trøndelag (1–12)</button>
+        <button onclick="setView('all')" id="btn-all" class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">Hele Trøndelag (1–13)</button>
         <button onclick="setView('fjord')" id="btn-fjord" class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">Fjorden (1–8)</button>
         <button onclick="setView('south')" id="btn-south" class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">Sør for Trondheim (9–12)</button>
       </div>
@@ -61,7 +61,7 @@
       <!-- Left: Map + quick selector -->
       <div class="lg:col-span-7 space-y-3">
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
-          <svg id="osm-map" viewBox="120 260 520 690" class="w-full h-auto block max-h-[560px]" role="img" aria-label="OpenStreetMap over hoteller i Trøndelag">
+          <svg id="osm-map" viewBox="65 260 575 690" class="w-full h-auto block max-h-[560px]" role="img" aria-label="OpenStreetMap over hoteller i Trøndelag">
             <g id="tiles">
               <image href="/tur/osm_trondelag/8_134_67.png" x="0" y="0" width="256" height="256" />
               <image href="/tur/osm_trondelag/8_135_67.png" x="256" y="0" width="256" height="256" />
@@ -397,6 +397,20 @@
           desc: "Kort vei fra hotellet til de vernede trehusgatene, Røros kirke, småbutikker og kafeer. (Noe brostein/snø vinterstid.)",
           img: "/tur/images/hotel_roros.jpg"
         }
+      ],
+      hitra: [
+        {
+          title: "Kystmuseet i Sør-Trøndelag (Fillan)",
+          tag: "♿ Godt tilrettelagt · heis, rampe og HC-toalett",
+          desc: "Utstillinger, museumsbutikk og kino rett ved Fillan sentrum. (Båttur til oppdrettsanlegg krever leider og egner seg ikke for rullestol.)",
+          img: "/tur/images/hotel_hitra.jpg"
+        },
+        {
+          title: "Fillan sentrum, båthavna & Hitra Gårdsmat",
+          tag: "♿ Flatt sentrum · gårdsmat må avklares",
+          desc: "Butikker, kafeer og tilrettelagte turstier ved båthavna rett ved hotellet, samt prisbelønt gårdsysteri på Helgebostadøya.",
+          img: "/tur/images/hotel_hitra.jpg"
+        }
       ]
     };
 
@@ -484,6 +498,13 @@
         travel: "Bil ~2 t 15 min fra Trondheim", price: "16.–17. jan: 2 650 kr (2 netter: 5 300 kr) · frokost + bad inkl.", shortPrice: "2 650 kr",
         note: "Komplett opplevelseshotell med stort svømmebasseng/velvære ved UNESCO-verdensarvbyen Røros.",
         web: "https://www.roroshotell.no/", img: "/tur/images/hotel_roros.jpg", lat: 62.57932, lon: 11.37906, activityGroup: "roros"
+      },
+      {
+        id: "hitra", guide: "/tur/hitra.html", status: "green", access: "♿ Rullestol: Moderne hotell med heis (inkl. takterrasse) og HC-parkering. Avtal spesifikt HC-rom direkte med hotellet (+47 40 44 50 10 / post@hjortenhotell.no).", num: 13, name: "Hjorten Hotell Hitra", area: "Fillan, Hitra",
+        x: 98.0, y: 490.0, spreadX: 98.0, spreadY: 490.0,
+        travel: "Hurtigbåt ~1 t 35 min + buss / bil ~2 t", price: "16.–17. jan: 1 701–1 890 kr (2 netter: 3 402–3 780 kr) · frokost inkl.", shortPrice: "fra 1 701 kr",
+        note: "Moderne kysthotell midt i Fillan sentrum med restaurant, pub og kort vei til båthavna og Kystmuseet.",
+        web: "https://www.hjortenhotell.no/", img: "/tur/images/hotel_hitra.jpg", lat: 63.60243, lon: 8.97582, activityGroup: "hitra"
       }
     ];
 
@@ -494,8 +515,8 @@
     };
 
     const views = {
-      all:   { vb: "120 260 520 690", r: 11, font: 11, sw: 2.5, spread: true },
-      fjord: { vb: "150 280 430 320", r: 9,  font: 9,  sw: 2,   spread: true },
+      all:   { vb: "65 260 575 690", r: 11, font: 11, sw: 2.5, spread: true },
+      fjord: { vb: "65 280 515 320", r: 9,  font: 9,  sw: 2,   spread: true },
       south: { vb: "160 540 430 400", r: 9,  font: 9,  sw: 2,   spread: false }
     };
 
