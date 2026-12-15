@@ -109,7 +109,8 @@
           </div>
           <p id="d-note" class="text-xs text-[var(--muted-foreground)] pt-1"></p>
           <div id="d-access" class="text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-[var(--foreground)]"></div>
-          <div class="flex flex-wrap gap-3 pt-1 text-xs">
+          <div class="flex flex-wrap items-center gap-3 pt-1 text-xs">
+            <a id="d-guide" href="#" class="hidden px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">Full guide (butikker &amp; severdigheter) →</a>
             <a id="d-web" href="#" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">Hotellets nettside ↗</a>
             <a id="d-osm" href="#" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">OpenStreetMap ↗</a>
             <a id="d-gmaps" href="#" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">Google Maps ↗</a>
@@ -455,28 +456,28 @@
         web: "https://www.visitvalberg.no/", img: "/tur/images/act_tautra_mariakloster.jpg", lat: 63.5536, lon: 10.6688, activityGroup: "frosta"
       },
       {
-        id: "bardshaug", status: "green", access: "♿ Rullestol: Svært godt tilrettelagt – nyere hotellfløy med 16 rullestolvennlige rom, automatiske døråpnere, heis og HC-toalett i lobby.", num: 9, name: "Bårdshaug Herregård", area: "Orkanger (sørvest)",
+        id: "bardshaug", guide: "/tur/orkanger.html", status: "green", access: "♿ Rullestol: Svært godt tilrettelagt – nyere hotellfløy med 16 rullestolvennlige rom, automatiske døråpnere, heis og HC-toalett i lobby.", num: 9, name: "Bårdshaug Herregård", area: "Orkanger (sørvest)",
         x: 256.4, y: 613.8, spreadX: 256.4, spreadY: 613.8,
         travel: "Bil ~35 min fra Trondheim", price: "Herregårdshotell",
         note: "Historisk eventyrhotell grunnlagt av Christian Thams, med restaurant Ministeren og kort vei til Orkla.",
         web: "https://www.baardshaug.no/", img: "/tur/images/hotel_bardshaug.jpg", lat: 63.29830, lon: 9.84597, activityGroup: "bardshaug"
       },
       {
-        id: "selbu", status: "yellow", access: "♿ Rullestol: Må avklares – fullservice-hotell ved Selbusjøen; kontakt hotellet direkte for å bekrefte HC-rom og baderomstilpasning.", num: 10, name: "Thon Partner Hotel Selbusjøen", area: "Selbu (sørøst)",
+        id: "selbu", guide: "/tur/selbu.html", status: "yellow", access: "♿ Rullestol: Må avklares – fullservice-hotell ved Selbusjøen; kontakt hotellet direkte for å bekrefte HC-rom og baderomstilpasning.", num: 10, name: "Thon Partner Hotel Selbusjøen", area: "Selbu (sørøst)",
         x: 471.8, y: 640.4, spreadX: 471.8, spreadY: 640.4,
         travel: "Bil ~1 t fra Trondheim", price: "Fullservice-hotell",
         note: "Idyllisk beliggenhet helt ved bredden av Selbusjøen med lokalmat og rolige omgivelser.",
         web: "https://www.thonhotels.no/hoteller/norge/selbu/thon-partner-hotel-selbusjoen/", img: "/tur/images/act_brekstad.jpg", lat: 63.23261, lon: 11.02934, activityGroup: "selbu"
       },
       {
-        id: "skifer", status: "yellow", access: "♿ Rullestol: Må avklares – moderne fjellhotell med heis, men Strawberry krever telefonavklaring for garantert HC-rom.", num: 11, name: "Quality Hotel Skifer", area: "Oppdal (sør)",
+        id: "skifer", guide: "/tur/oppdal.html", status: "green", access: "♿ Rullestol: Godt tilrettelagt – moderne bygg med heis til alle etasjer, trinnfrie innganger og egne HC-rom (ring hotellet for å sikre HC-rom ved bestilling).", num: 11, name: "Quality Hotel Skifer", area: "Oppdal (sør)",
         x: 227.8, y: 896.1, spreadX: 227.8, spreadY: 896.1,
         travel: "Bil ~1 t 45 min fra Trondheim", price: "Moderne fjellhotell",
         note: "Designhotell i oppdalsskifer og eik med egen spa-/relaxavdeling og fjellutsikt.",
         web: "https://www.strawberry.no/hotell/norge/oppdal/quality-hotel-skifer/", img: "/tur/images/hotel_skifer.jpg", lat: 62.59318, lon: 9.68863, activityGroup: "oppdal"
       },
       {
-        id: "roros", status: "green", access: "♿ Rullestol: Godt tilrettelagt – heiser, romslige fellesområder, tilpassede HC-rom og stort bade-/velværeanlegg.", num: 12, name: "Røros Hotell", area: "Røros (sørøst)",
+        id: "roros", guide: "/tur/roros.html", status: "green", access: "♿ Rullestol: Godt tilrettelagt – heiser, romslige fellesområder, tilpassede HC-rom og stort bade-/velværeanlegg.", num: 12, name: "Røros Hotell", area: "Røros (sørøst)",
         x: 535.5, y: 901.5, spreadX: 535.5, spreadY: 901.5,
         travel: "Bil ~2 t 15 min fra Trondheim", price: "Fjell- & badehotell",
         note: "Komplett opplevelseshotell med stort svømmebasseng/velvære ved UNESCO-verdensarvbyen Røros.",
@@ -524,6 +525,8 @@
       document.getElementById("d-note").textContent = h.note;
       document.getElementById("d-access").textContent = h.access;
       document.getElementById("d-web").href = h.web;
+      const gEl = document.getElementById("d-guide");
+      if (h.guide) { gEl.href = h.guide; gEl.classList.remove("hidden"); } else { gEl.classList.add("hidden"); }
       document.getElementById("d-osm").href = `https://www.openstreetmap.org/?mlat=${h.lat}&mlon=${h.lon}#map=14/${h.lat}/${h.lon}`;
       document.getElementById("d-gmaps").href = `https://www.google.com/maps/search/?api=1&query=${h.lat},${h.lon}`;
 

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Røros – Røros Hotell | Reiseguide</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --accent: #dbeafe;
+      --link: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --foreground: #f1f5f9;
+        --card: #1e293b;
+        --border: #334155;
+        --muted-foreground: #94a3b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --accent: #1e3a8a;
+        --link: #60a5fa;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 m-0">
+  <div class="max-w-4xl mx-auto space-y-6">
+    <!-- Top navigation -->
+    <nav class="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-3">
+      <a href="/tur/" class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">← Tilbake til kartet</a> <a href="/tur/orkanger.html" class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Orkanger</a> <a href="/tur/selbu.html" class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Selbu</a> <a href="/tur/oppdal.html" class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Oppdal</a> <a href="/tur/roros.html" class="px-3 py-1.5 text-xs font-semibold rounded-md border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">Røros</a>
+    </nav>
+
+    <!-- Hero hotel card -->
+    <header class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <img src="/tur/images/hotel_roros.jpg" alt="Røros Hotell" class="w-full h-56 md:h-full object-cover" />
+      </div>
+      <div class="md:col-span-7 p-5 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full text-white bg-green-600">♿ Grønn – Godt tilrettelagt</span>
+          <span class="text-xs text-[var(--muted-foreground)]">ca. 2 t 15 min med bil sørøst for Trondheim</span>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold">Røros – Røros Hotell</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">Stort og komplett fjellhotell med heiser, romslige fellesområder, tilpassede HC-rom og eget bade-/velværeanlegg. Det sikreste valget for rullestolbrukere på Røros.</p>
+        </div>
+        <div class="flex flex-wrap gap-4 pt-1 text-xs font-medium">
+          <a href="https://www.roroshotell.no/" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">Hotellets nettside ↗</a>
+          <a href="https://www.openstreetmap.org/?mlat=62.57932&mlon=11.37906#map=14/62.57932/11.37906" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">OpenStreetMap ↗</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=62.57932,11.37906" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">Google Maps ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Severdigheter -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+      <h2 class="text-base font-semibold">Severdigheter i nærheten</h2>
+      <div class="grid grid-cols-1 gap-3">
+        
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Rørosmuseet Smelthytta</h3>
+            <span class="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full text-white font-medium bg-green-600">♿ Tilgjengelig</span>
+          </div>
+          <p class="text-xs text-[var(--foreground)]/90 leading-relaxed">Verdensarvsenter og museum ved Malmplassen med bevegelige modeller av Røros Kobberverk og utstillinger. Godt tilrettelagt med enkel adkomst, heis mellom etasjene, HC-toalett og gratis inngang for ledsager med ledsagerbevis.</p>
+          <div class="pt-1">
+            <a href="https://www.google.com/maps/search/?api=1&query=Rørosmuseet+Smelthytta,+Røros" target="_blank" rel="noopener" class="text-xs text-[var(--link)] hover:underline">Vis i Google Maps ↗</a>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Kjerkgata & Røros kirke (Bergstadens Ziir)</h3>
+            <span class="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full text-white font-medium bg-amber-500">♿ Må avklares / delvis</span>
+          </div>
+          <p class="text-xs text-[var(--foreground)]/90 leading-relaxed">Ikonisk gate med vernet trehusbebyggelse opp mot kirken. Merk at brostein, ujevnt dekke, stigning oppover og eventuelt vinterføre gjør turen tyngre med rullestol.</p>
+          <div class="pt-1">
+            <a href="https://www.google.com/maps/search/?api=1&query=Kjerkgata,+Røros" target="_blank" rel="noopener" class="text-xs text-[var(--link)] hover:underline">Vis i Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aktiviteter -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+      <h2 class="text-base font-semibold">Aktiviteter &amp; opplevelser</h2>
+      <div class="grid grid-cols-1 gap-3">
+        
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Bade- og velværeanlegget på Røros Hotell</h3>
+            <span class="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full text-white font-medium bg-green-600">♿ Tilgjengelig</span>
+          </div>
+          <p class="text-xs text-[var(--foreground)]/90 leading-relaxed">Stort badeanlegg med innendørs og utendørs basseng, boblebad og badstuer rett på hotellet.</p>
+          <div class="pt-1">
+            <a href="https://www.google.com/maps/search/?api=1&query=Røros+Hotell,+Røros" target="_blank" rel="noopener" class="text-xs text-[var(--link)] hover:underline">Vis i Google Maps ↗</a>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Byvandring / trilletur i Bergstaden</h3>
+            <span class="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full text-white font-medium bg-amber-500">♿ Må avklares / delvis</span>
+          </div>
+          <p class="text-xs text-[var(--foreground)]/90 leading-relaxed">UNESCO-vernet trehusby med HC-parkering flere steder i sentrum. Anbefales å planlegge rundt hovedgatene og bruke HC-toalett på Smelthytta eller Domus.</p>
+          <div class="pt-1">
+            <a href="https://www.google.com/maps/search/?api=1&query=Bergmannsgata,+Røros" target="_blank" rel="noopener" class="text-xs text-[var(--link)] hover:underline">Vis i Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Butikker & spisesteder -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+      <h2 class="text-base font-semibold">Butikker &amp; spisesteder</h2>
+      <div class="grid grid-cols-1 gap-3">
+        
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Domus Kjøpesenter Røros</h3>
+            <span class="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full text-white font-medium bg-green-600">♿ Tilgjengelig</span>
+          </div>
+          <p class="text-xs text-[var(--foreground)]/90 leading-relaxed">Moderne senter i Peder Hiorts gate 7 med ca. 20 butikker (apotek, klær, bokhandel, sport, dagligvare), flate gulv, HC-toalett og gratis utlån av rullestol (hos Coop Mega).</p>
+          <div class="pt-1">
+            <a href="https://www.google.com/maps/search/?api=1&query=Domus+Kjøpesenter,+Røros" target="_blank" rel="noopener" class="text-xs text-[var(--link)] hover:underline">Vis i Google Maps ↗</a>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Røros Tweed & nisjebutikker i sentrum</h3>
+            <span class="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full text-white font-medium bg-amber-500">♿ Må avklares / delvis</span>
+          </div>
+          <p class="text-xs text-[var(--foreground)]/90 leading-relaxed">Kjente ullpledd fra Røros Tweed, kunsthåndverk, gallerier og lokale matbutikker i Bergmannsgata og Kjerkgata. Eldre trehus kan ha inngangstrinn, men flere butikker har mobile ramper på forespørsel.</p>
+          <div class="pt-1">
+            <a href="https://www.google.com/maps/search/?api=1&query=Bergmannsgata,+Røros" target="_blank" rel="noopener" class="text-xs text-[var(--link)] hover:underline">Vis i Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
